@@ -76,6 +76,8 @@ void main() {
       await tester.tap(save);
       await tester.pump();
       expect(tester.widget<FilledButton>(save).onPressed, isNull);
+      await tester.tap(save);
+      await tester.pump();
       expect(repository.drafts, hasLength(1));
 
       repository.answer.completeError(
@@ -91,6 +93,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Заголовок занят.'), findsOneWidget);
       expect(find.text('Уточните время.'), findsOneWidget);
+      expect(
+        tester.widget<TextFormField>(title).controller!.text,
+        'Исходный заголовок',
+      );
+      expect(tester.widget<TextFormField>(minutes).controller!.text, '25');
       expect(
         tester.widget<TextFormField>(district).controller!.text,
         'Новый район',

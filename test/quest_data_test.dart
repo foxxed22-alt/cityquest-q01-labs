@@ -227,6 +227,57 @@ void main() {
     expect(requests, 1);
   });
 
+  test(
+    'PATCH района пропускает время, а очистка передаёт явный null',
+    () async {
+      var current = <String, Object?>{..._seed};
+      final patches = <Map<String, dynamic>>[];
+      final client = MockClient((request) async {
+        expect(request.url.path, '/api/v1/routes/market-secrets');
+        if (request.method == 'GET') return _reply(current);
+        expect(request.method, 'PATCH');
+        final patch = jsonDecode(request.body) as Map<String, dynamic>;
+        patches.add(patch);
+        current = {...current, ...patch};
+        return _reply(current);
+      });
+      addTearDown(client.close);
+      final repository = HttpCatalogRepository(
+        HttpQuestRoutes(QuestApi(Uri.parse('https://quest.example'), client)),
+      );
+      const title = 'Секреты старого рынка';
+      const district = 'Новый район';
+      const difficulty = Difficulty.medium;
+      final moved = await repository.update(
+        'market-secrets',
+        const RouteDraft(
+          title: title,
+          district: district,
+          difficulty: difficulty,
+          estimatedMinutes: 25,
+        ),
+      );
+      expect(patches.single, {'district': district});
+      expect(patches.single.containsKey('estimated_minutes'), isFalse);
+      expect(moved.estimatedMinutes, 25);
+
+      final cleared = await repository.update(
+        'market-secrets',
+        const RouteDraft(
+          title: title,
+          district: district,
+          difficulty: difficulty,
+        ),
+      );
+      expect(patches, hasLength(2));
+      expect(patches.last.containsKey('estimated_minutes'), isTrue);
+      expect(patches.last['estimated_minutes'], isNull);
+      expect(cleared.title, title);
+      expect(cleared.district, district);
+      expect(cleared.estimatedMinutes, isNull);
+    },
+  );
+
   test('PATCH сохраняет явный null, DELETE принимает пустой 204', () async {
     final client = MockClient((request) async {
       if (request.method == 'PATCH') {
