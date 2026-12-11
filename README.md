@@ -44,6 +44,8 @@ flutter run -t lib/lab08.dart
 
 ## Контроль миграции
 
+Две версии для приёмки доступны по тегам [lab09-schema-v1](https://github.com/foxxed22-alt/cityquest-q01-labs/tree/lab09-schema-v1) и [lab09-schema-v2](https://github.com/foxxed22-alt/cityquest-q01-labs/tree/lab09-schema-v2).
+
 1. Запустите Android-вариант с `--dart-define=QUEST_DB_VERSION=1`. Создайте «Проверка миграции» без длительности. Полностью остановите приложение и убедитесь, что запись сохранилась.
 2. Запустите на том же устройстве с `--dart-define=QUEST_DB_VERSION=2`, сохранив applicationId и файл базы. Сверьте ID и подпись длительности. В версии 2 появляются контрольные точки с ограничением порядка и каскадным удалением.
 3. Обычный запуск открывает версию 3 и добавляет таблицу приватных снимков. Для повторного прогона с более ранней версии используйте отдельную установку или отдельную тестовую базу.
@@ -68,6 +70,8 @@ flutter test integration_test/route_flow_test.dart -d <android-device-id>
 Последняя команда использует управляемый транспорт и проверяет вход, отметку первой точки и отключение следующей отметки при показе сохранённой карточки. Она выполняется отдельно от ручного прогона через настоящий HTTPS-стенд.
 
 ## Android APK
+
+[Релиз Android ARM64](https://github.com/foxxed22-alt/cityquest-q01-labs/releases/tag/v1.0.0-q01) содержит APK, проверенный на физическом A059 с Android 16, и SHA‑256. Исходники той сборки зафиксированы в [коммите `cce849e`](https://github.com/foxxed22-alt/cityquest-q01-labs/commit/cce849ed6d1b7c9fe717f2500c075868bcd8e3f1). [Сборка в GitHub Actions](https://github.com/foxxed22-alt/cityquest-q01-labs/actions/runs/48793645843) использует тот же тег.
 
 ```bash
 flutter build apk --release
