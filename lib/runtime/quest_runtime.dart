@@ -39,7 +39,7 @@ class QuestRuntime {
     const endpoint = String.fromEnvironment('QUEST_API_BASE');
     const protected = bool.fromEnvironment('QUEST_PROTECTED');
     const simulation = bool.fromEnvironment('QUEST_IN_MEMORY');
-    const dbVersion = int.fromEnvironment('QUEST_DB_VERSION', defaultValue: 3);
+    const dbVersion = int.fromEnvironment('QUEST_DB_VERSION', defaultValue: 1);
     if (protected && Uri.tryParse(endpoint)?.scheme != 'https') {
       throw ArgumentError(
         'В QUEST_API_BASE укажите адрес защищённого HTTPS API.',

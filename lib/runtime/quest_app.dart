@@ -244,7 +244,7 @@ class _QuestAppState extends State<QuestApp> {
   @override
   Widget build(BuildContext context) => MultiProvider(
     providers: [
-      Provider<ValueNotifier<ThemeMode>>.value(value: _themeMode),
+      ListenableProvider<ValueNotifier<ThemeMode>>.value(value: _themeMode),
       Provider<QuestRuntime>.value(value: widget.runtime),
       ChangeNotifierProvider<CatalogPreferences>.value(
         value: widget.runtime.preferences,
